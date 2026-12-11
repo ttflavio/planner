@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051F20">
-<title>Planner</title>
+<title>Tayna’s Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Planner">
+<meta name="apple-mobile-web-app-title" content="Tayna’s Planner">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,6 +30,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
 .nav{position:sticky;top:0;height:100vh;padding:36px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .brand{font-family:Fraunces,serif;font-size:30px;font-weight:300;font-style:italic;margin:0 0 28px 16px;letter-spacing:-.02em}
 .brand span{color:var(--muted)}
+.brand small{display:block;font-family:Manrope,sans-serif;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .nav a{color:var(--muted);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:background .15s,color .15s}
 .nav a:hover{background:var(--soft)}
 .nav a.on{background:var(--accent);color:var(--accent-text)}
@@ -146,6 +147,42 @@ input:focus,select:focus{border-color:var(--muted)}
 .cup:not(.on):hover{border-color:var(--muted)}
 .meals{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .foot{text-align:center;padding:8px}
+.nav .sm{display:none}
+
+.paper textarea{display:block;width:100%;min-height:220px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:20px 22px;font-family:Fraunces,serif;font-size:19px;font-weight:300;line-height:1.6;outline:none;color:var(--text)}
+.paper textarea:focus{border-color:var(--muted)}
+.stamp{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.moods{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.grow{flex:1}
+.mood{position:relative}
+.mood input{position:absolute;opacity:0;pointer-events:none}
+.mood span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.mood span:hover{background:var(--soft)}
+.mood input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.mood input:focus-visible+span{outline:2px solid var(--muted);outline-offset:2px}
+.journal li{padding:16px 0;border-top:1px solid var(--line)}
+.journal li:first-child{border-top:0}
+.jmeta{display:flex;gap:8px;align-items:center}
+.jmeta time{font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.jtext{font-family:Fraunces,serif;font-weight:300;font-size:18px;line-height:1.6;white-space:pre-wrap;margin-top:8px;overflow-wrap:anywhere}
+input[type=search]{width:220px}
+
+/* Lista suspensa própria (a nativa não aceita cantos arredondados) */
+[data-theme=dark]{--pop:#0B2B26}
+[data-theme=light]{--pop:#DAF1DE}
+select.enhanced{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
+.dd{position:relative;display:inline-block}
+.dd-btn{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 18px;white-space:nowrap}
+.dd-btn::after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.dd.open .dd-btn::after{transform:translateY(2px) rotate(-135deg)}
+.dd.open .dd-btn,.dd-btn:hover:not(:disabled){border-color:var(--muted)}
+.dd-btn:disabled{opacity:.5;cursor:default}
+.dd-list{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:100%;max-height:280px;overflow-y:auto;z-index:30;background:var(--pop);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 14px 36px rgba(5,31,32,.35)}
+.dd.up .dd-list{top:auto;bottom:calc(100% + 6px)}
+.dd.open .dd-list{display:block}
+.dd-list li{padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;font-weight:500}
+.dd-list li.act{background:var(--soft)}
+.dd-list li[aria-selected=true]{background:var(--accent);color:var(--accent-text)}
 
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
@@ -153,7 +190,10 @@ input:focus,select:focus{border-color:var(--muted)}
   .brand{display:none}
   .nav{justify-content:space-between;overflow-x:auto;scrollbar-width:none}
   .nav{padding-left:4px;padding-right:4px}
-  .nav a{font-size:11px;padding:9px 8px;flex:none;letter-spacing:-.01em}
+  .nav a{font-size:11px;padding:9px 7px;flex:none;letter-spacing:-.01em}
+  .nav .lg{display:none}.nav .sm{display:inline}
+  input[type=search]{width:100%}
+  .paper textarea{font-size:18px;min-height:200px}
   main{padding:calc(20px + env(safe-area-inset-top)) 16px 110px}
   .top{align-items:flex-start;flex-direction:column}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -171,12 +211,13 @@ input:focus,select:focus{border-color:var(--muted)}
 <body data-theme="dark">
 <div class="app">
   <nav class="nav" aria-label="Seções">
-    <div class="brand">planner<span>.</span></div>
+    <div class="brand"><small>Tayna’s</small>planner<span>.</span></div>
     <a href="#painel" data-nav="painel">Painel</a>
     <a href="#habitos" data-nav="habitos">Hábitos</a>
     <a href="#estudos" data-nav="estudos">Estudos</a>
-    <a href="#alimentacao" data-nav="alimentacao">Alimentação</a>
+    <a href="#alimentacao" data-nav="alimentacao"><span class="lg">Alimentação</span><span class="sm">Comida</span></a>
     <a href="#financas" data-nav="financas">Finanças</a>
+    <a href="#diario" data-nav="diario">Diário</a>
     <a href="#tarefas" data-nav="tarefas">To-do</a>
   </nav>
   <main id="main"></main>
@@ -214,7 +255,9 @@ function seed(){
   const events=[[0,'08:30','Academia'],[0,'14:00','Reunião de alinhamento'],[0,'19:30','Aula de inglês'],[2,'10:00','Consulta'],[5,'20:00','Jantar com amigos'],[-3,'15:00','Entrevista'],[9,'09:00','Prova de SQL']]
     .map(([o,time,title])=>({id:uid(),date:d(o),time,title}));
   const meals={[TODAY]:{water:5,cafe:['Ovos mexidos','Pão integral','Café'],almoco:['Arroz, feijão e frango','Salada verde'],lanche:['Iogurte com granola'],jantar:[]}};
-  return{theme:'dark',habits,subjects,tasks,events,meals,finance:seedFinance()};
+  const journal=[[-1,'22:47','Bem','Dia longo, mas produtivo. Terminei o relatório antes do prazo e ainda consegui treinar.\n\nAmanhã quero acordar mais cedo e ler um pouco antes de abrir o celular.'],[0,'07:15','Ok','Acordei cansada. Café, lista do dia e foco em uma coisa de cada vez.']]
+    .map(([o,time,mood,text])=>({id:uid(),date:d(o),time,mood,text}));
+  return{theme:'dark',habits,subjects,tasks,events,meals,finance:seedFinance(),journal};
 }
 const CATS=[['Moradia',2200],['Mercado',900],['Transporte',350],['Lazer',400],['Saúde',300],['Outros',300]];
 function seedFinance(){
@@ -227,6 +270,11 @@ function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();
 if(!S.finance)S.finance=seedFinance();
+if(!S.journal)S.journal=[];
+const MOODS=['Ótimo','Bem','Ok','Cansada','Difícil'];
+const DRAFT='planner.draft';
+const nowHM=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
+const fmtLong=s=>{const x=parse(s);return `${cap(DIAS[x.getDay()])}, ${x.getDate()} de ${MESES[x.getMonth()]}${x.getFullYear()!==parse(TODAY).getFullYear()?' de '+x.getFullYear():''}`};
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const money=v=>BRL.format(v);
 const monthTx=ym=>S.finance.tx.filter(t=>t.date.startsWith(ym));
@@ -397,15 +445,78 @@ function vFinancas(){
         <b class="${t.type==='in'?'pos':''}">${t.type==='in'?'+':'−'} ${money(t.amount)}</b><button class="x" data-act="delTx" data-id="${t.id}" aria-label="Remover lançamento">×</button></li>`).join('')||'<li class="empty">Nenhum lançamento neste mês.</li>'}</ul>
     </section></div></div>`;
 }
-const VIEWS={painel:['Painel',vPainel],habitos:['Hábitos',vHabitos],estudos:['Estudos',vEstudos],alimentacao:['Alimentação',vAlim],financas:['Finanças',vFinancas],tarefas:['To-do',vTarefas]};
+function jList(){
+  const q=(ui.jq||'').trim().toLowerCase();
+  const list=S.journal.filter(j=>!q||j.text.toLowerCase().includes(q)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  if(!list.length)return `<p class="empty">${q?'Nada encontrado.':'Ainda não há nada escrito.'}</p>`;
+  const groups=[];list.forEach(j=>{const g=groups[groups.length-1];if(g&&g[0]===j.date)g[1].push(j);else groups.push([j.date,[j]])});
+  return groups.map(([date,items])=>`<h3>${fmtLong(date)}</h3><ul class="journal">${items.map(j=>`<li>
+    <div class="jmeta"><time>${esc(j.time)}</time>${j.mood?`<span class="tag">${esc(j.mood)}</span>`:''}${j.edited?'<span class="sub">editado</span>':''}<span class="grow"></span>
+    <button class="pill sm" data-act="editJ" data-id="${j.id}">Editar</button><button class="x" data-act="delJ" data-id="${j.id}" aria-label="Apagar texto">×</button></div>
+    <p class="jtext">${esc(j.text)}</p></li>`).join('')}</ul>`).join('');
+}
+function vDiario(){
+  const ed=ui.editJ&&S.journal.find(j=>j.id===ui.editJ);
+  let draft='';try{draft=localStorage.getItem(DRAFT)||''}catch(e){}
+  const x=parse(ed?ed.date:ui.date);
+  const stamp=ed?`Editando o texto de ${x.getDate()}/${x.getMonth()+1} às ${esc(ed.time)}`:`${ui.date===TODAY?'Hoje':x.getDate()+'/'+(x.getMonth()+1)} · <span id="clock">${nowHM()}</span>`;
+  const mood=ed?ed.mood:'';
+  return `<div class="stack">
+  <section class="block paper"><div class="row-between"><h2>Querido <em>diário</em></h2><span class="stamp">${stamp}</span></div>
+    <form data-form="journal">
+      <textarea name="text" id="jtext" placeholder="Escreva o que quiser. Fica salvo com o dia e a hora." required aria-label="Texto do diário">${esc(ed?ed.text:draft)}</textarea>
+      <div class="moods"><span class="label" style="margin-right:4px">Humor</span>${MOODS.map(m=>`<label class="mood"><input type="radio" name="mood" value="${m}" ${m===mood?'checked':''}><span>${m}</span></label>`).join('')}
+        <span class="grow"></span>${ed?'<button type="button" class="pill" data-act="cancelJ">Cancelar</button>':''}<button class="btn">${ed?'Salvar alterações':'Salvar no diário'}</button></div>
+    </form>
+    ${ed?'':'<p class="hint">O rascunho fica guardado enquanto você escreve. Se fechar o app, ele continua aqui.</p>'}
+  </section>
+  <section class="block"><div class="row-between" style="align-items:center;flex-wrap:wrap"><h2>Páginas <em>escritas</em></h2><input type="search" id="jq" placeholder="Buscar no diário" value="${esc(ui.jq||'')}" aria-label="Buscar no diário"></div>
+    <div id="jlist">${jList()}</div></section></div>`;
+}
+const VIEWS={painel:['Painel',vPainel],habitos:['Hábitos',vHabitos],estudos:['Estudos',vEstudos],alimentacao:['Alimentação',vAlim],financas:['Finanças',vFinancas],diario:['Diário',vDiario],tarefas:['To-do',vTarefas]};
 function render(){
   const v=VIEWS[ui.view]?ui.view:'painel';
   document.body.dataset.theme=S.theme||'dark';
   document.querySelector('meta[name=theme-color]').content=S.theme==='light'?'#DAF1DE':'#051F20';
   $('#main').innerHTML=header()+VIEWS[v][1]();
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('on',a.dataset.nav===v);a.toggleAttribute('aria-current',a.dataset.nav===v)});
-  document.title=VIEWS[v][0]+' · Planner';
+  document.title=VIEWS[v][0]+' · Tayna’s Planner';
+  enhanceSelects();
 }
+
+/* ---------- lista suspensa arredondada ---------- */
+function closeAllDD(){document.querySelectorAll('.dd.open').forEach(w=>w._close())}
+function enhanceSelects(){
+  document.querySelectorAll('main select:not(.enhanced)').forEach(sel=>{
+    sel.classList.add('enhanced');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+    const wrap=document.createElement('div');wrap.className='dd';
+    sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
+    const btn=document.createElement('button');btn.type='button';btn.className='dd-btn';btn.disabled=sel.disabled;
+    btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+    const lbl=document.createElement('span');btn.append(lbl);
+    if(sel.getAttribute('aria-label'))btn.setAttribute('aria-label',sel.getAttribute('aria-label'));
+    const list=document.createElement('ul');list.className='dd-list';list.setAttribute('role','listbox');
+    [...sel.options].forEach((o,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=o.textContent;li.dataset.i=i;list.append(li)});
+    wrap.append(btn,list);
+    let act=-1;
+    const sync=()=>{lbl.textContent=sel.options[sel.selectedIndex]?.textContent||'';[...list.children].forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel.selectedIndex)))};
+    const setAct=i=>{const n=list.children.length;if(!n)return;act=(i+n)%n;[...list.children].forEach((li,k)=>li.classList.toggle('act',k===act));list.children[act].scrollIntoView({block:'nearest'})};
+    const close=()=>{wrap.classList.remove('open','up');btn.setAttribute('aria-expanded','false')};
+    const open=()=>{closeAllDD();wrap.classList.add('open');btn.setAttribute('aria-expanded','true');
+      const r=btn.getBoundingClientRect(),h=list.offsetHeight+16;if(innerHeight-r.bottom<h&&r.top>h)wrap.classList.add('up');setAct(Math.max(0,sel.selectedIndex))};
+    const choose=i=>{sel.selectedIndex=i;sync();sel.dispatchEvent(new Event('change',{bubbles:true}));close();btn.focus()};
+    wrap._close=close;sync();
+    btn.addEventListener('click',()=>wrap.classList.contains('open')?close():open());
+    list.addEventListener('click',e=>{const li=e.target.closest('li');if(li)choose(+li.dataset.i)});
+    list.addEventListener('mousemove',e=>{const li=e.target.closest('li');if(li&&+li.dataset.i!==act)setAct(+li.dataset.i)});
+    btn.addEventListener('keydown',e=>{const on=wrap.classList.contains('open');
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();on?setAct(act+(e.key==='ArrowDown'?1:-1)):open()}
+      else if((e.key==='Enter'||e.key===' ')&&on){e.preventDefault();choose(act)}
+      else if(e.key==='Escape'&&on){e.preventDefault();close()}
+      else if(e.key==='Tab')close()});
+  });
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAllDD()},true);
 
 /* ---------- interações ---------- */
 document.addEventListener('click',e=>{
@@ -431,12 +542,15 @@ document.addEventListener('click',e=>{
     case 'timerReset':timer={running:false,startedAt:0,elapsed:0,sid:timer.sid};break;
     case 'timerSave':{const ms=timerElapsed(),s=S.subjects.find(x=>x.id===timer.sid);if(s)s.sessions.push({date:ui.date,min:Math.max(1,Math.round(ms/60000))});timer={running:false,startedAt:0,elapsed:0,sid:timer.sid};break}
     case 'water':{const m=mealDay(ui.date),n=+b.dataset.n;m.water=m.water===n?n-1:n;break}
+    case 'editJ':{ui.editJ=id;render();scrollTo({top:0,behavior:'smooth'});const t=$('#jtext');t.focus();t.setSelectionRange(t.value.length,t.value.length);return}
+    case 'cancelJ':ui.editJ=null;break;
+    case 'delJ':if(!confirm('Apagar este texto do diário?'))return;S.journal=S.journal.filter(j=>j.id!==id);if(ui.editJ===id)ui.editJ=null;break;
     case 'delTx':S.finance.tx=S.finance.tx.filter(t=>t.id!==id);break;
     case 'delMeal':mealDay(ui.date)[b.dataset.k].splice(+b.dataset.i,1);break;
     case 'export':{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`planner-backup-${TODAY}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
     case 'import':{const inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
       inp.onchange=async()=>{try{const d=JSON.parse(await inp.files[0].text());if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.habits))throw 0;
-        if(!confirm('Substituir os dados atuais pelo backup?'))return;S=d;if(!S.finance)S.finance=seedFinance();save();render()}catch(e){alert('Esse arquivo não é um backup válido do planner.')}};
+        if(!confirm('Substituir os dados atuais pelo backup?'))return;S=d;if(!S.finance)S.finance=seedFinance();if(!S.journal)S.journal=[];save();render()}catch(e){alert('Esse arquivo não é um backup válido do planner.')}};
       inp.click();return}
     case 'reset':if(!confirm('Apagar tudo e voltar aos dados de exemplo?'))return;S=seed();timer={running:false,startedAt:0,elapsed:0,sid:null};setDate(TODAY);break;
     default:return;
@@ -444,6 +558,10 @@ document.addEventListener('click',e=>{
   save();render();
 });
 document.addEventListener('change',e=>{if(e.target.id==='tsub')timer.sid=e.target.value});
+document.addEventListener('input',e=>{
+  if(e.target.id==='jtext'&&!ui.editJ){try{localStorage.setItem(DRAFT,e.target.value)}catch(err){}}
+  if(e.target.id==='jq'){ui.jq=e.target.value;$('#jlist').innerHTML=jList()}
+});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
   const v=Object.fromEntries(new FormData(f));const k=f.dataset.form;
@@ -454,6 +572,11 @@ document.addEventListener('submit',e=>{
     case 'subject':S.subjects.push({id:uid(),name:v.name.trim(),goal:Math.round((+v.goal||3)*60),sessions:[]});break;
     case 'tx':{const amount=Math.round(parseFloat(String(v.amount).replace(',','.'))*100)/100;if(!(amount>0))return;
       S.finance.tx.push({id:uid(),type:v.type,desc:v.desc.trim(),amount,cat:v.type==='in'?'':v.cat,date:ui.date});break}
+    case 'journal':{const text=v.text.trim();if(!text)return;const mood=v.mood||'';
+      const ed=ui.editJ&&S.journal.find(j=>j.id===ui.editJ);
+      if(ed){ed.text=text;ed.mood=mood;ed.edited=true;ui.editJ=null}
+      else{S.journal.push({id:uid(),date:ui.date,time:nowHM(),mood,text});try{localStorage.removeItem(DRAFT)}catch(e){}}
+      break}
     case 'meal':mealDay(ui.date)[f.dataset.k].push(v.item.trim());break;
   }
   save();render();
@@ -461,7 +584,7 @@ document.addEventListener('submit',e=>{
   document.querySelector(sel)?.focus();
 });
 window.addEventListener('hashchange',()=>{ui.view=location.hash.slice(1);render();scrollTo(0,0)});
-setInterval(()=>{if(timer.running){const t=$('#timer');if(t)t.textContent=fmtClock(timerElapsed())}},500);
+setInterval(()=>{if(timer.running){const t=$('#timer');if(t)t.textContent=fmtClock(timerElapsed())}const c=$('#clock');if(c)c.textContent=nowHM()},500);
 render();
 // App aberto de um dia para o outro: recarrega para "hoje" virar o dia certo.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&iso(new Date())!==TODAY&&!timer.running)location.reload()});
