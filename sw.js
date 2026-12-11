@@ -1,5 +1,5 @@
 // Troque a versão a cada publicação para o app pegar os arquivos novos.
-const VERSION = 'planner-v2';
+const VERSION = 'planner-v3';
 const SHELL = [
   './',
   './index.html',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
   // Páginas: rede primeiro (pega atualizações), cache quando estiver offline.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );
