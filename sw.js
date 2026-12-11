@@ -1,5 +1,5 @@
 // Troque a versão a cada publicação para o app pegar os arquivos novos.
-const VERSION = 'planner-v1';
+const VERSION = 'planner-v2';
 const SHELL = [
   './',
   './index.html',

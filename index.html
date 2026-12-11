@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051F20">
-<title>Tayna’s Planner</title>
+<title>Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tayna’s Planner">
+<meta name="apple-mobile-web-app-title" content="Planner">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
 [data-theme=dark]{--bg:#051F20;--surface:#0B2B26;--line:#163832;--soft:#163832;--accent:#235347;--accent-text:#DAF1DE;--muted:#8EB69B;--text:#DAF1DE;color-scheme:dark}
 [data-theme=light]{--bg:#DAF1DE;--surface:rgba(255,255,255,.55);--line:rgba(22,56,50,.16);--soft:rgba(22,56,50,.08);--accent:#163832;--accent-text:#DAF1DE;--muted:#235347;--text:#051F20;color-scheme:light}
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;transition:background .3s,color .3s}
 button,input,select{font:inherit;color:inherit}
@@ -29,8 +30,25 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
 .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
 .nav{position:sticky;top:0;height:100vh;padding:36px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .brand{font-family:Fraunces,serif;font-size:30px;font-weight:300;font-style:italic;margin:0 0 28px 16px;letter-spacing:-.02em}
-.brand span{color:var(--muted)}
-.brand small{display:block;font-family:Manrope,sans-serif;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand,.mbrand,.wpreview{font-family:Fraunces,serif;font-weight:300;font-style:italic;letter-spacing:-.02em;line-height:1.05}
+.brand{display:block;text-align:left;padding:0;font-size:30px;margin:0 0 28px 16px;overflow-wrap:anywhere}
+.brand .bn{display:block}
+.brand .dot,.mbrand .dot,.wpreview .dot{color:var(--muted)}
+.mbrand{display:none;font-size:22px;margin-bottom:14px}
+
+/* Boas-vindas */
+body.welcome .nav{display:none}
+body.welcome .app{grid-template-columns:1fr}
+.welcome-screen{min-height:calc(100vh - 120px);max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.wicon{display:flex;flex-direction:column;margin-bottom:10px}
+.wicon i{display:block;width:112px;height:34px;border-radius:999px;margin-top:-15px}
+.wicon i:first-child{margin-top:0;background:#163832}.wicon i:nth-child(2){background:#235347}.wicon i:nth-child(3){background:#8EB69B}.wicon i:nth-child(4){background:#DAF1DE}
+.welcome-screen h1{font-size:clamp(40px,9vw,60px)}
+.wform{display:flex;gap:8px;flex-wrap:wrap}
+.wform input{flex:1 1 200px;font-size:17px;padding:14px 20px}
+.wform .btn{padding:14px 26px;font-size:15px}
+.wpreview{font-size:34px;color:var(--text);min-height:1.1em}
+.wpreview .ph{color:var(--muted);opacity:.6}
 .nav a{color:var(--muted);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:background .15s,color .15s}
 .nav a:hover{background:var(--soft)}
 .nav a.on{background:var(--accent);color:var(--accent-text)}
@@ -188,6 +206,8 @@ select.enhanced{position:absolute;opacity:0;pointer-events:none;width:1px;height
   .app{grid-template-columns:1fr}
   .nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:var(--bg);z-index:10;gap:0}
   .brand{display:none}
+  .mbrand{display:block}
+  .habits li.empty{grid-template-columns:1fr}
   .nav{justify-content:space-between;overflow-x:auto;scrollbar-width:none}
   .nav{padding-left:4px;padding-right:4px}
   .nav a{font-size:11px;padding:9px 7px;flex:none;letter-spacing:-.01em}
@@ -211,7 +231,7 @@ select.enhanced{position:absolute;opacity:0;pointer-events:none;width:1px;height
 <body data-theme="dark">
 <div class="app">
   <nav class="nav" aria-label="Seções">
-    <div class="brand"><small>Tayna’s</small>planner<span>.</span></div>
+    <button class="brand" id="brand" data-act="rename" title="Mudar nome"></button>
     <a href="#painel" data-nav="painel">Painel</a>
     <a href="#habitos" data-nav="habitos">Hábitos</a>
     <a href="#estudos" data-nav="estudos">Estudos</a>
@@ -242,35 +262,16 @@ const fmtClock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600);return (h?h
 const weekDates=s=>{const d=parse(s);const mon=addDays(s,-((d.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>addDays(mon,i))};
 
 /* ---------- dados ---------- */
-const KEY='planner.v1';
-function seed(){
-  const d=n=>addDays(TODAY,n);
-  const habits=['Beber 2 L de água','Ler 20 páginas','Treinar','Meditar 10 min','Dormir antes da meia-noite'].map((name,i)=>{
-    const log={};for(let k=1;k<40;k++){if(((k*7+i*3)%10)<[8,6,5,4,6][i])log[d(-k)]=true}
-    if(i<2)log[TODAY]=true;return{id:uid(),name,log}});
-  const subjects=[['Inglês',180,25],['SQL e Python',240,50],['Design editorial',120,40]].map(([name,goal,min],i)=>({id:uid(),name,goal,
-    sessions:[1,2,3,4,5,6].filter(k=>(k+i)%2===0).map(k=>({date:d(-k),min}))}));
-  const tasks=[[0,'Revisar planejamento da semana','Pessoal',true],[0,'Responder e-mails pendentes','Trabalho',false],[0,'Mercado: frutas, ovos e aveia','Casa',false],[0,'Exercícios do capítulo 4','Estudo',false],[1,'Enviar relatório','Trabalho',false],[1,'Lavar roupa','Casa',false],[-1,'Pagar conta de luz','Casa',false],[3,'Marcar dentista','Pessoal',false]]
-    .map(([o,text,tag,done])=>({id:uid(),date:d(o),text,tag,done}));
-  const events=[[0,'08:30','Academia'],[0,'14:00','Reunião de alinhamento'],[0,'19:30','Aula de inglês'],[2,'10:00','Consulta'],[5,'20:00','Jantar com amigos'],[-3,'15:00','Entrevista'],[9,'09:00','Prova de SQL']]
-    .map(([o,time,title])=>({id:uid(),date:d(o),time,title}));
-  const meals={[TODAY]:{water:5,cafe:['Ovos mexidos','Pão integral','Café'],almoco:['Arroz, feijão e frango','Salada verde'],lanche:['Iogurte com granola'],jantar:[]}};
-  const journal=[[-1,'22:47','Bem','Dia longo, mas produtivo. Terminei o relatório antes do prazo e ainda consegui treinar.\n\nAmanhã quero acordar mais cedo e ler um pouco antes de abrir o celular.'],[0,'07:15','Ok','Acordei cansada. Café, lista do dia e foco em uma coisa de cada vez.']]
-    .map(([o,time,mood,text])=>({id:uid(),date:d(o),time,mood,text}));
-  return{theme:'dark',habits,subjects,tasks,events,meals,finance:seedFinance(),journal};
-}
-const CATS=[['Moradia',2200],['Mercado',900],['Transporte',350],['Lazer',400],['Saúde',300],['Outros',300]];
-function seedFinance(){
-  const ym=TODAY.slice(0,8),day=+TODAY.slice(8),dt=n=>ym+pad(Math.max(1,Math.min(day,n)));
-  const tx=[['in','Salário',6500,'',5],['in','Freela de design',1200,'',8],['out','Aluguel',1900,'Moradia',5],['out','Internet',120,'Moradia',6],['out','Supermercado',386.4,'Mercado',3],['out','Feira',74.5,'Mercado',7],['out','Uber',58.9,'Transporte',4],['out','Cinema',62,'Lazer',6],['out','Farmácia',48.3,'Saúde',2],['out','Supermercado',212.8,'Mercado',9]]
-    .map(([type,desc,amount,cat,d])=>({id:uid(),type,desc,amount,cat,date:dt(d)}));
-  return{budgets:Object.fromEntries(CATS),tx};
-}
-function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+const KEY='planner.v2';
+const CATS=['Moradia','Mercado','Transporte','Lazer','Saúde','Outros'];
+const emptyFinance=()=>({budgets:Object.fromEntries(CATS.map(c=>[c,0])),tx:[]});
+function blank(){return{theme:'dark',name:'',habits:[],subjects:[],tasks:[],events:[],meals:{},finance:emptyFinance(),journal:[]}}
+function fillDefaults(){const b=blank();for(const k in b)if(S[k]==null)S[k]=b[k]}
+// A v1 só tinha dados de exemplo: começa do zero.
+function load(){try{localStorage.removeItem('planner.v1');const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();
-if(!S.finance)S.finance=seedFinance();
-if(!S.journal)S.journal=[];
+fillDefaults();
 const MOODS=['Ótimo','Bem','Ok','Cansada','Difícil'];
 const DRAFT='planner.draft';
 const nowHM=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
@@ -289,11 +290,23 @@ function streak(h){let d=h.log[TODAY]?TODAY:addDays(TODAY,-1),n=0;while(h.log[d]
 function setDate(d){ui.date=d;const x=parse(d);ui.month={y:x.getFullYear(),m:x.getMonth()}}
 
 /* ---------- partes ---------- */
+const appName=()=>S.name?`${S.name}’s Planner`:'Planner';
+const brandHTML=(br=true)=>`<span class="${br?'bn':''}">${esc(S.name)}’s</span> planner<span class="dot">.</span>`;
+function vWelcome(){
+  return `<section class="welcome-screen">
+    <div class="wicon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">Boas-vindas</p>
+    <h1>Como você quer<br>ser <em>chamada?</em></h1>
+    <form data-form="name" class="wform"><input name="name" id="wname" maxlength="24" placeholder="Seu nome" required autocomplete="given-name" aria-label="Seu nome"><button class="btn">Começar</button></form>
+    <p class="wpreview" id="wprev"><span class="ph">Seu nome</span>’s planner<span class="dot">.</span></p>
+    <p class="hint">Tudo o que você anotar fica salvo só neste aparelho.</p>
+  </section>`;
+}
 function header(){
   const d=parse(ui.date);
   const rel=ui.date===TODAY?'Hoje':ui.date===addDays(TODAY,1)?'Amanhã':ui.date===addDays(TODAY,-1)?'Ontem':'';
   return `<header class="top">
-    <div><p class="eyebrow">${rel?rel+' · ':''}${DIAS[d.getDay()]}</p><h1>${d.getDate()} de <em>${MESES[d.getMonth()]}</em></h1></div>
+    <div><p class="mbrand">${brandHTML(false)}</p><p class="eyebrow">${rel?rel+' · ':''}${DIAS[d.getDay()]}</p><h1>${d.getDate()} de <em>${MESES[d.getMonth()]}</em></h1></div>
     <div class="daynav">
       <button class="round" data-act="day" data-n="-1" aria-label="Dia anterior">‹</button>
       ${ui.date!==TODAY?'<button class="pill" data-act="today">Hoje</button>':''}
@@ -346,7 +359,7 @@ function vPainel(){
       <ul class="tasks">${tk.map(t=>taskItem(t)).join('')||'<li class="empty">Sem tarefas.</li>'}</ul>
     </section>
   </div>
-  <p class="foot"><button class="link" data-act="export">Exportar backup</button> · <button class="link" data-act="import">Importar backup</button> · <button class="link" data-act="reset">Restaurar dados de exemplo</button></p>
+  <p class="foot"><button class="link" data-act="export">Exportar backup</button> · <button class="link" data-act="import">Importar backup</button> · <button class="link" data-act="rename">Mudar nome</button> · <button class="link" data-act="reset">Apagar todos os dados</button></p>
   <p class="hint" style="text-align:center">Seus dados ficam só neste aparelho. Exporte um backup de vez em quando.</p></div>`;
 }
 function vTarefas(){
@@ -368,7 +381,8 @@ function vHabitos(){
     return `<span title="${parse(s).getDate()}/${parse(s).getMonth()+1}: ${Math.round(f*100)}%" style="opacity:${s>TODAY?.06:(.1+.9*f).toFixed(2)}"></span>`}).join('');
   return `<div class="stack"><section class="block">
     <h2>Hábitos</h2>
-    <div class="habit-head"><span></span>${wk.map(s=>{const dt=parse(s);return `<span class="${s===ui.date?'on':''}">${DIAS_C[dt.getDay()]}<em>${dt.getDate()}</em></span>`}).join('')}<span></span></div>
+    ${S.habits.length?'':'<p class="empty">Nenhum hábito ainda. Adicione o primeiro abaixo, como "Beber 2 L de água" ou "Ler 20 páginas".</p>'}
+    <div class="habit-head"${S.habits.length?'':' hidden'}><span></span>${wk.map(s=>{const dt=parse(s);return `<span class="${s===ui.date?'on':''}">${DIAS_C[dt.getDay()]}<em>${dt.getDate()}</em></span>`}).join('')}<span></span></div>
     <ul class="habits">${S.habits.map(h=>{const st=streak(h);return `<li>
       <div class="hn"><span>${esc(h.name)}</span><small>${st?`${st} ${st===1?'dia':'dias'} seguidos`:'Comece hoje'}</small></div>
       ${wk.map(s=>`<button class="hd${h.log[s]?' on':''}" data-act="toggleHabit" data-id="${h.id}" data-d="${s}" ${s>TODAY?'disabled':''} aria-pressed="${!!h.log[s]}" aria-label="${esc(h.name)}, ${parse(s).getDate()}/${parse(s).getMonth()+1}"></button>`).join('')}
@@ -395,13 +409,13 @@ function vEstudos(){
       ${el>0||timer.running?'<button class="btn ghost" data-act="timerSave">Salvar sessão</button><button class="pill" data-act="timerReset">Zerar</button>':''}
     </div></section>
   <section class="block">
-    <div class="row-between"><h2>Esta <em>semana</em></h2><p class="big">${fmtMin(total)} <small>de ${fmtMin(goal)}</small></p></div>
+    <div class="row-between"><h2>Esta <em>semana</em></h2><p class="big">${fmtMin(total)} ${goal?`<small>de ${fmtMin(goal)}</small>`:''}</p></div>
     <div class="progress"><i style="width:${goal?Math.min(100,Math.round(total/goal*100)):0}%"></i></div>
     <ul class="subjects">${S.subjects.map(s=>{const m=subjWeek(s,wk);return `<li>
       <div class="row-between"><span><b>${esc(s.name)}</b></span><span class="muted">${fmtMin(m)} / ${fmtMin(s.goal)}</span></div>
       <div class="progress"><i style="width:${Math.min(100,Math.round(m/s.goal*100))}%"></i></div>
       <div class="row-actions"><button class="pill sm" data-act="quickStudy" data-id="${s.id}" data-m="25">+25 min</button><button class="pill sm" data-act="quickStudy" data-id="${s.id}" data-m="50">+50 min</button>
-      <button class="x" data-act="delSubject" data-id="${s.id}" aria-label="Remover matéria">×</button></div></li>`}).join('')}</ul>
+      <button class="x" data-act="delSubject" data-id="${s.id}" aria-label="Remover matéria">×</button></div></li>`}).join('')||'<li class="empty">Cadastre suas matérias e quantas horas quer estudar por semana.</li>'}</ul>
     <form class="inline" data-form="subject"><input name="name" placeholder="Nova matéria" required autocomplete="off"><input name="goal" type="number" min="1" max="60" value="3" aria-label="Meta em horas por semana"><span class="muted">h por semana</span><button class="btn">Adicionar</button></form>
   </section>
   <section class="block"><h2>Sessões <em>do dia</em></h2>
@@ -431,8 +445,11 @@ function vFinancas(){
   <div class="split">
     <section class="block"><h2>Limites <em>por categoria</em></h2>
       <ul class="subjects">${Object.keys(B).map(c=>{const g=tx.filter(t=>t.type==='out'&&t.cat===c).reduce((a,t)=>a+t.amount,0),p=B[c]?g/B[c]:0;
-        return `<li><div class="row-between"><b>${esc(c)}</b><span class="muted">${money(g)} / ${money(B[c])}</span></div>
-        <div class="progress${p>1?' over':''}"><i style="width:${Math.min(100,Math.round(p*100))}%"></i></div>${p>1?`<p class="hint">Passou ${money(g-B[c])} do limite.</p>`:''}</li>`}).join('')}</ul></section>
+        return `<li><div class="row-between"><b>${esc(c)}</b>${B[c]
+          ?`<button class="link" data-act="budget" data-c="${esc(c)}" aria-label="Mudar limite de ${esc(c)}">${money(g)} / ${money(B[c])}</button>`
+          :`<span class="row-actions"><span class="muted">${money(g)}</span><button class="pill sm" data-act="budget" data-c="${esc(c)}">Definir limite</button></span>`}</div>
+        ${B[c]?`<div class="progress${p>1?' over':''}"><i style="width:${Math.min(100,Math.round(p*100))}%"></i></div>${p>1?`<p class="hint">Passou ${money(g-B[c])} do limite.</p>`:''}`:''}</li>`}).join('')}</ul>
+      <p class="hint">Toque no valor para mudar o limite do mês.</p></section>
     <section class="block"><h2>Lançamentos</h2>
       <form class="inline" data-form="tx">
         <select name="type" aria-label="Tipo"><option value="out">Saída</option><option value="in">Entrada</option></select>
@@ -478,9 +495,13 @@ function render(){
   const v=VIEWS[ui.view]?ui.view:'painel';
   document.body.dataset.theme=S.theme||'dark';
   document.querySelector('meta[name=theme-color]').content=S.theme==='light'?'#DAF1DE':'#051F20';
+  document.querySelector('meta[name=apple-mobile-web-app-title]').content=appName();
+  document.body.classList.toggle('welcome',!S.name);
+  if(!S.name){document.title=appName();$('#main').innerHTML=vWelcome();setTimeout(()=>$('#wname')?.focus(),50);return}
+  $('#brand').innerHTML=brandHTML();
   $('#main').innerHTML=header()+VIEWS[v][1]();
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('on',a.dataset.nav===v);a.toggleAttribute('aria-current',a.dataset.nav===v)});
-  document.title=VIEWS[v][0]+' · Tayna’s Planner';
+  document.title=VIEWS[v][0]+' · '+appName();
   enhanceSelects();
 }
 
@@ -550,9 +571,12 @@ document.addEventListener('click',e=>{
     case 'export':{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`planner-backup-${TODAY}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
     case 'import':{const inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
       inp.onchange=async()=>{try{const d=JSON.parse(await inp.files[0].text());if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.habits))throw 0;
-        if(!confirm('Substituir os dados atuais pelo backup?'))return;S=d;if(!S.finance)S.finance=seedFinance();if(!S.journal)S.journal=[];save();render()}catch(e){alert('Esse arquivo não é um backup válido do planner.')}};
+        if(!confirm('Substituir os dados atuais pelo backup?'))return;S=d;fillDefaults();save();render()}catch(e){alert('Esse arquivo não é um backup válido do planner.')}};
       inp.click();return}
-    case 'reset':if(!confirm('Apagar tudo e voltar aos dados de exemplo?'))return;S=seed();timer={running:false,startedAt:0,elapsed:0,sid:null};setDate(TODAY);break;
+    case 'rename':{const n=prompt('Como você quer ser chamada?',S.name);if(n===null||!n.trim())return;S.name=n.trim().slice(0,24);break}
+    case 'budget':{const c=b.dataset.c,cur=S.finance.budgets[c]||'';const raw=prompt(`Limite mensal para ${c} (R$). Deixe vazio para tirar o limite.`,cur?String(cur).replace('.',','):'');if(raw===null)return;
+      const t=raw.trim(),n=t.includes(',')?parseFloat(t.replace(/\./g,'').replace(',','.')):parseFloat(t);S.finance.budgets[c]=n>0?Math.round(n*100)/100:0;break}
+    case 'reset':if(!confirm('Apagar todos os dados deste aparelho? Isso não pode ser desfeito.'))return;S=blank();try{localStorage.removeItem(DRAFT)}catch(e){}timer={running:false,startedAt:0,elapsed:0,sid:null};setDate(TODAY);break;
     default:return;
   }
   save();render();
@@ -560,6 +584,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='tsub')timer.sid=e.target.value});
 document.addEventListener('input',e=>{
   if(e.target.id==='jtext'&&!ui.editJ){try{localStorage.setItem(DRAFT,e.target.value)}catch(err){}}
+  if(e.target.id==='wname'){const n=e.target.value.trim();$('#wprev').innerHTML=(n?esc(n):'<span class="ph">Seu nome</span>')+'’s planner<span class="dot">.</span>'}
   if(e.target.id==='jq'){ui.jq=e.target.value;$('#jlist').innerHTML=jList()}
 });
 document.addEventListener('submit',e=>{
@@ -572,6 +597,7 @@ document.addEventListener('submit',e=>{
     case 'subject':S.subjects.push({id:uid(),name:v.name.trim(),goal:Math.round((+v.goal||3)*60),sessions:[]});break;
     case 'tx':{const amount=Math.round(parseFloat(String(v.amount).replace(',','.'))*100)/100;if(!(amount>0))return;
       S.finance.tx.push({id:uid(),type:v.type,desc:v.desc.trim(),amount,cat:v.type==='in'?'':v.cat,date:ui.date});break}
+    case 'name':{const n=(v.name||'').trim().slice(0,24);if(!n)return;S.name=n;break}
     case 'journal':{const text=v.text.trim();if(!text)return;const mood=v.mood||'';
       const ed=ui.editJ&&S.journal.find(j=>j.id===ui.editJ);
       if(ed){ed.text=text;ed.mood=mood;ed.edited=true;ui.editJ=null}
